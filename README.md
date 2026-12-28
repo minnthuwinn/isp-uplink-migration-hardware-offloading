@@ -1,23 +1,18 @@
 # IP-005 — ISP Uplink Migration & Hardware Offloading
 
-**Status:** Professional experience — case documentation in progress; not yet publication-ready.
+**Private draft · Confirmed implementation scope, migration outcome pending**
 
-## Problem
+## Engineering context
 
-This case is reserved for an ISP uplink migration involving external BGP (eBGP) and hardware offloading. The original portfolio inventory records that technical experience was collected, but the detailed migration record did not transfer with the handover.
+I independently supported an ISP using MikroTik equipment for upstream connectivity and PPPoE access for fiber subscribers. The ISP needed to distribute traffic across upstream links. I worked with static routing, upstream load balancing and hardware offloading. This deployment used static routes and did not involve a BGP rollout.
 
-The engineering question is how a change in uplink routing or forwarding can be evaluated without confusing a healthy routing session with a healthy traffic path.
+## Two separate engineering questions
 
-## What I did and why
+- **Path selection.** How does subscriber traffic reach the intended upstream? The design used static routes and load balancing. The distribution method and failure behavior remain unconfirmed.
+- **Forwarding.** Which traffic was eligible for hardware processing? Hardware offloading was part of the work. Confirming that a particular flow used it requires evidence from the device.
 
-My broader ISP background includes BGP, routing, switching and network troubleshooting. The specific migration responsibilities, device/platform choices, before-and-after forwarding design and reasons for using hardware offloading still need to be recovered from the original record. No personal configuration or cutover action is asserted here.
+## Outcome boundary
 
-## Verification and result
+The implementation scope is established. The exact migration sequence, platform-specific offload mode and post-change tests remain open. No measured CPU reduction, throughput gain or uninterrupted cutover is claimed.
 
-The available handover does not contain the migration outcome, routing observations, forwarding counters, service checks or measured impact. A successful cutover, hardware acceleration, reduced CPU load and uninterrupted traffic are therefore **not claimed**.
-
-## Supporting documentation
-
-- [Engineering decisions and evidence checklist](docs/engineering-review.md)
-
-This is an anonymized private working case, not a lab or a completed incident report.
+[Engineering review](docs/engineering-review.md)
