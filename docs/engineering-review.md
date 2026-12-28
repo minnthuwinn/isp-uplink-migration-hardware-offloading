@@ -1,30 +1,24 @@
-# Engineering review — IP-005
+# IP-005 · Engineering review
 
-## Evidence status
+## Logical service path
 
-| Item | Status |
-| --- | --- |
-| ISP uplink migration and hardware offloading case | Identified in the historical portfolio inventory |
-| Original technical records | Not recovered |
-| Personal vs team responsibilities | Not yet established |
-| Applied configuration and results | Not documented in available evidence |
+```mermaid
+flowchart LR
+  A[Fiber subscriber access] --> B[PPPoE]
+  B --> C[MikroTik routing]
+  C --> D[Upstream links]
+```
 
-## Decisions to reconstruct
+This diagram shows functions only. It leaves device count, offload location and the load-balancing algorithm unspecified.
 
-- What triggered the uplink change: capacity, hardware lifecycle, routing design or operational constraints?
-- Which components terminated the eBGP sessions before and after? Which forwarding functions were eligible for hardware acceleration?
-- What traffic and route policy needed to remain consistent, and what conditions would have required rollback?
-- Which changes did I perform, and which were handled by colleagues or the upstream provider?
+## Evidence needed to close the migration record
 
-An established BGP session confirms a control-plane relationship, not successful delivery for every prefix. Hardware offloading also depends on the platform and features in use; a configured feature alone does not demonstrate that traffic traverses the accelerated path.
+| Question | Useful evidence | Interpretation |
+|---|---|---|
+| What changed? | Brief before-and-after description of the uplink path | Identifies the actual migration and personal contribution |
+| Which path carried traffic? | Sanitized observation of subscriber traffic on the intended uplink | A route entry alone cannot demonstrate traffic distribution |
+| Was forwarding accelerated? | Device model, offload mode and relevant status or counters during the test | An enabled feature alone cannot establish acceleration of a particular flow |
 
-## Suggested evidence to recover (not completed checks)
+These are review criteria. No tests or results are implied. The most useful missing detail is one observed before-and-after forwarding example.
 
-| Area | Useful sanitized evidence |
-| --- | --- |
-| Routing | Neighbor state, expected route availability and route selection before/after |
-| Forwarding | Representative reachable destinations and return-path behavior |
-| Offloading | Platform-specific hardware forwarding state/counters and CPU observations |
-| Change safety | Cutover sequence, rollback criteria and any observed service interruption |
-
-A short original handover answering these items is sufficient; raw configuration, identifiers and real addresses are unnecessary. No topology diagram is included until the actual before/after relationship is known.
+[Back to README](../README.md)
