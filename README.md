@@ -1,18 +1,28 @@
 # IP-005 — ISP Uplink Migration & Hardware Offloading
 
-**Private draft · Confirmed implementation scope, migration outcome pending**
+**Private draft · MikroTik · Static routing · Upstream load balancing**
 
-## Engineering context
+During an ISP provider change, traffic initially failed to pass as expected over the new uplink. Connectivity returned after I enabled **Suppress HW Offload** on the new static default route. The historical handover records that sequence. The underlying cause remains unresolved.
 
-I independently supported an ISP using MikroTik equipment for upstream connectivity and PPPoE access for fiber subscribers. The ISP needed to distribute traffic across upstream links. I worked with static routing, upstream load balancing and hardware offloading. This deployment used static routes and did not involve a BGP rollout.
+## What changed
 
-## Two separate engineering questions
+I independently supported a fiber ISP as a freelance engineer. I had implemented MikroTik upstream load balancing in an environment using PPPoE for fiber subscribers. I continued supporting the network after the migration.
 
-- **Path selection.** How does subscriber traffic reach the intended upstream? The design used static routes and load balancing. The distribution method and failure behavior remain unconfirmed.
-- **Forwarding.** Which traffic was eligible for hardware processing? Hardware offloading was part of the work. Confirming that a particular flow used it requires evidence from the device.
+| Handoff | Previous provider | New provider |
+|---|---|---|
+| Physical connection | Two bonded Ethernet ports | Two bonded Ethernet ports |
+| Provider-facing traffic | Tagged VLAN | Untagged access handoff |
 
-## Outcome boundary
+The new service was expected to provide approximately 2 Gbps. No measured throughput is available.
 
-The implementation scope is established. The exact migration sequence, platform-specific offload mode and post-change tests remain open. No measured CPU reduction, throughput gain or uninterrupted cutover is claimed.
+## How I isolated the uplink
 
-[Engineering review](docs/engineering-review.md)
+1. I temporarily disabled the existing policy-routing configuration to test the new upstream independently of the load-balancing policies.
+2. I configured the new addressing and a static default route. Traffic did not pass as expected.
+3. I enabled **Suppress HW Offload** on that route. The handover records that connectivity returned.
+
+## Engineering takeaway
+
+The provider handoff, routing policy and route-level forwarding setting were separate variables. Testing the uplink independently narrowed the investigation. The observed recovery supports documenting a route-level workaround. It cannot establish a RouterOS bug, a hardware defect or the performance of the new service.
+
+[Handoff diagram and evidence limits](docs/engineering-review.md)
