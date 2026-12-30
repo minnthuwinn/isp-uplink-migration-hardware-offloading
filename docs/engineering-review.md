@@ -1,24 +1,36 @@
-# IP-005 · Engineering review
+# IP-005 · Handoff and evidence review
 
-## Logical service path
+## Provider change
 
 ```mermaid
-flowchart LR
-  A[Fiber subscriber access] --> B[PPPoE]
-  B --> C[MikroTik routing]
-  C --> D[Upstream links]
+flowchart TB
+  A[Previous provider] --> B[Two bonded Ethernet ports]
+  B --> C[Tagged VLAN handoff]
+  D[New provider] --> E[Two bonded Ethernet ports]
+  E --> F[Untagged access handoff]
+  F --> G[Isolated test with a static default route]
+  G --> H[Traffic did not pass as expected]
+  H --> I[Enabled Suppress HW Offload on the route]
+  I --> J[Connectivity reported restored]
 ```
 
-This diagram shows functions only. It leaves device count, offload location and the load-balancing algorithm unspecified.
+The two paths illustrate successive provider arrangements. The diagram is a conceptual reconstruction, with no production addressing or device identifiers.
 
-## Evidence needed to close the migration record
+## Evidence and interpretation
 
-| Question | Useful evidence | Interpretation |
-|---|---|---|
-| What changed? | Brief before-and-after description of the uplink path | Identifies the actual migration and personal contribution |
-| Which path carried traffic? | Sanitized observation of subscriber traffic on the intended uplink | A route entry alone cannot demonstrate traffic distribution |
-| Was forwarding accelerated? | Device model, offload mode and relevant status or counters during the test | An enabled feature alone cannot establish acceleration of a particular flow |
+| Evidence | Supported conclusion |
+|---|---|
+| Engineer’s account of independent ISP work | Prior MikroTik upstream load balancing, static routing, PPPoE access for fiber subscribers and continued support |
+| Historical migration handover | Temporary policy-routing isolation, addressing change, static default route and recovery after suppressing hardware offload on that route |
+| WinBox screenshot described in the handover | The handover reports the route setting as enabled. The original image was unavailable for independent inspection. |
 
-These are review criteria. No tests or results are implied. The most useful missing detail is one observed before-and-after forwarding example.
+Enabling **Suppress HW Offload** requested suppression of offloading for the route. No forwarding counters establish the actual processing path. The record does not establish why the earlier path failed.
+
+## Unverified details
+
+- Exact router model, RouterOS version and underlying fault mechanism.
+- Restoration of the original policy-routing and load-balancing configuration.
+- Achieved throughput against the approximately 2 Gbps service expectation, single-flow or multi-flow performance, and CPU utilization.
+- Duration of any interruption and the scope of post-change service tests.
 
 [Back to README](../README.md)
