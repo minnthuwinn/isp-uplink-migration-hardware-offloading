@@ -1,6 +1,6 @@
 # IP-005 — ISP Uplink Migration & Hardware Offloading
 
-**Private draft · MikroTik · Static routing · Upstream load balancing**
+**Production infrastructure case study · MikroTik · Static routing · Upstream load balancing**
 
 During an ISP provider change, traffic initially failed to pass as expected over the new uplink. Connectivity returned after I enabled **Suppress HW Offload** on the new static default route. The historical handover records that sequence. The underlying cause remains unresolved.
 
